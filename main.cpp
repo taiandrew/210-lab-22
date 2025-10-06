@@ -79,7 +79,7 @@ public:
         temp->next = newNode;
     }
 
-    void delete_node(int value) {
+    void delete_val(int value) {
         if (!head) return; // Empty list
 
         Node* temp = head;
@@ -140,6 +140,7 @@ public:
 
     int pop_front() {
         // Deletes head; returns its value
+
         if (!head) {
             cout << "List is already empty." << endl;
             return -1;
@@ -152,9 +153,32 @@ public:
             head = tail = nullptr;
         }
         else {  // More than one element
-            Node* temp = head;
+            Node* temp = head;    // Ptr to old head
             head = head->next;
             head->prev = nullptr;
+            delete temp;
+        }
+        return val;
+    }
+
+    int pop_back() {
+        // Deletes tail; returns its value
+
+        if (!tail) {
+            cout << "List is already empty." << endl;
+            return -1;
+        }
+
+        int val = tail->data;
+
+        if (head == tail) {   // Only one element
+            delete tail;
+            head = tail = nullptr;
+        }
+        else {  // More than one element
+            Node* temp = tail;      // Ptr to old tail
+            tail = tail->prev;
+            tail->next = nullptr;
             delete temp;
         }
         return val;
@@ -201,6 +225,22 @@ int main() {
 
     cout << "List backward: ";
     list.print_reverse();
+
+    cout << "After pop_front(): ";
+    list.pop_front();
+    list.print();
+
+    cout << "After pop_back(): ";
+    list.pop_back();
+    list.print();
+
+    cout << "Inserting 10 after position 2: ";
+    list.insert_after(10, 2);
+    list.print();
+
+    cout << "Deleting value 10: ";
+    list.delete_val(10);
+    list.print();
 
     cout << "Deleting list, then trying to print.\n";
     list.~DoublyLinkedList();
