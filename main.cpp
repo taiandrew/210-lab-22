@@ -1,3 +1,6 @@
+// COMSC 210 | Lab 22 | 10/06/2025
+// IDE: VS Code
+
 #include <iostream>
 using namespace std;
 
@@ -98,6 +101,63 @@ public:
         }
 
         delete temp;
+    }
+
+    void delete_pos(int index) {
+
+        // Validation
+        if (index < 0) {
+            cout << "Position must be >= 0." << endl;
+            return;
+        }
+        if (!head) return; // Empty list
+
+        Node * tmp = head;
+        for (int i = 0; i < index && tmp; ++i)
+            tmp = tmp->next;
+
+        // Bounds
+        if (!tmp) {
+            cout << "Position exceeds list size. Node not deleted.\n";
+            return;
+        }
+
+        // Delete node
+        if (tmp->prev) {
+            tmp->prev->next = tmp->next;
+        } else {
+            head = tmp->next; // Deleting the head
+        }
+
+        if (tmp->next) {
+            tmp->next->prev = tmp->prev;
+        } else {
+            tail = tmp->prev; // Deleting the tail
+        }
+
+        delete tmp;
+    }
+
+    int pop_front() {
+        // Deletes head; returns its value
+        if (!head) {
+            cout << "List is already empty." << endl;
+            return -1;
+        }
+
+        int val = head->data;
+
+        if (head == tail) {   // Only one element
+            delete head;
+            head = tail = nullptr;
+        }
+        else {  // More than one element
+            Node* temp = head;
+            head = head->next;
+            head->prev = nullptr;
+            delete temp;
+        }
+        return val;
     }
 
     void print() {
